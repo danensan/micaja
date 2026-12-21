@@ -1,0 +1,208 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recibo de Venta — Inventario Mipime</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'emerald-accent': '#10B981',
+        'amber-warning': '#F59E0B',
+        'red-alert': '#EF4444',
+        'light-primary': '#2563EB',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DBEAFE',
+        'light-on-primary-container': '#1E3A8A',
+        'light-secondary': '#047857',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D1FAE5',
+        'light-on-secondary-container': '#065F46',
+        'light-warning': '#B45309',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FEF3C7',
+        'light-on-warning-container': '#92400E',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F8FAFC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F9',
+        'light-surface-container': '#E2E8F0',
+        'light-surface-container-high': '#CBD5E1',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'dark-primary': '#60A5FA',
+        'dark-on-primary': '#0F172A',
+        'dark-primary-container': '#1E40AF',
+        'dark-on-primary-container': '#DBEAFE',
+        'dark-secondary': '#34D399',
+        'dark-on-secondary': '#064E3B',
+        'dark-secondary-container': '#065F46',
+        'dark-on-secondary-container': '#D1FAE5',
+        'dark-warning': '#FBBF24',
+        'dark-on-warning': '#451A03',
+        'dark-warning-container': '#78350F',
+        'dark-on-warning-container': '#FEF3C7',
+        'dark-error': '#F87171',
+        'dark-on-error': '#450A0A',
+        'dark-error-container': '#7F1D1D',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#0F172A',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#0F172A',
+        'dark-surface-container-lowest': '#1E293B',
+        'dark-surface-container-low': '#1E293B',
+        'dark-surface-container': '#334155',
+        'dark-surface-container-high': '#475569',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-variant': '#334155',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#334155',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Roboto Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface-container-low text-light-on-surface font-body antialiased">
+  <div class="max-w-[390px] mx-auto min-h-[884px] bg-light-surface flex flex-col justify-between p-page-margin gap-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Receipt Card -->
+    <main class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl shadow-sm flex flex-col gap-gutter-lg mt-gutter-md">
+
+      <!-- Store Header -->
+      <header class="text-center flex flex-col gap-gutter-xs pb-gutter-md border-b border-light-outline-variant">
+        <span class="material-symbols-outlined text-[36px] text-light-secondary mx-auto" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Bodega La Esperanza</h1>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Calle 23 #412, Vedado · Tel: 53 7832-4510</p>
+      </header>
+
+      <!-- Sale ID & Timestamp -->
+      <div class="text-center flex flex-col gap-gutter-xs">
+        <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Venta #42</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">17/12/2026 · 10:42 AM</span>
+      </div>
+
+      <!-- Items Table -->
+      <div class="border-y border-light-outline-variant py-gutter-md flex flex-col gap-gutter-sm">
+        <div class="grid grid-cols-12 text-label-sm font-label text-light-on-surface-variant pb-gutter-xs border-b border-light-outline-variant">
+          <span class="col-span-5">Producto</span>
+          <span class="col-span-2 text-center">Cant</span>
+          <span class="col-span-2 text-right">Precio</span>
+          <span class="col-span-3 text-right">Subt.</span>
+        </div>
+
+        <div class="grid grid-cols-12 items-center text-body-sm font-body text-light-on-surface">
+          <span class="col-span-5">Refresco Cola 355ml</span>
+          <span class="col-span-2 text-center font-mono tabular-nums">3</span>
+          <span class="col-span-2 text-right font-mono tabular-nums">$2.50</span>
+          <span class="col-span-3 text-right font-mono tabular-nums">$7.50</span>
+        </div>
+
+        <div class="grid grid-cols-12 items-center text-body-sm font-body text-light-on-surface">
+          <span class="col-span-5">Aceite Vegetal 1L</span>
+          <span class="col-span-2 text-center font-mono tabular-nums">3</span>
+          <span class="col-span-2 text-right font-mono tabular-nums">$12.50</span>
+          <span class="col-span-3 text-right font-mono tabular-nums">$37.50</span>
+        </div>
+      </div>
+
+      <!-- Total & Payment Method -->
+      <div class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Total</span>
+          <span data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-light-on-surface tabular-nums">$45.00</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Método de pago</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Efectivo</span>
+        </div>
+      </div>
+
+      <p data-design-text-token="body-md" class="font-body text-body-md text-center text-light-on-surface-variant pt-gutter-sm border-t border-light-outline-variant">
+        ¡Gracias por su compra!
+      </p>
+
+    </main>
+
+    <!-- Actions -->
+    <footer class="flex flex-col gap-gutter-sm pb-gutter-md">
+      <button type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-[52px] rounded-md bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">share</span>
+        <span data-design-text-token="label-lg">Compartir comprobante</span>
+      </button>
+      <a href="../mipime-05-punto-de-venta/PuntoDeVenta.html" class="w-full inline-flex items-center justify-center min-h-[48px] rounded-md text-light-primary font-label text-label-lg">
+        <span data-design-text-token="label-lg">Nueva venta</span>
+      </a>
+    </footer>
+
+  </div>
+
+
+</body></html>
